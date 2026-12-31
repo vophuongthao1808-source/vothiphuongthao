@@ -6,14 +6,14 @@
 <title>Digital Portfolio</title>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;800&display=swap" rel="stylesheet">
 <style>
-/* ===== ĐỔI MÀU Ở ĐÂY ===== */
-:root{--nen:#eef7ff;--the:#fff;--chu:#153a66;--nhat:#46658a;--nhan:#1673cc}
-:root.toi{--nen:#0d2340;--the:#15335a;--chu:#eef7ff;--nhat:#b5cdea;--nhan:#8cc8ff}
+/* ===== ĐỔI MÀU Ở ĐÂY (Y2K SKY - GRASS - STAR GOLD - NEON PINK) ===== */
+:root{--nen:#e8f4ff;--the:#ffffff;--chu:#0f335c;--nhat:#3b6187;--nhan:#1677e6;--phu:#ff4fa3;--vang:#ffcf33;--la:#33994a;--vien:#9ecbf7}
+:root.toi{--nen:#091a30;--the:#11294a;--chu:#eef7ff;--nhat:#b9d6f2;--nhan:#59b3ff;--phu:#ff69b4;--vang:#ffe066;--la:#68e07a;--vien:#285282}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--nen);color:var(--chu);line-height:1.7}
 a{color:inherit;text-decoration:none}
-header{position:fixed;inset:0 0 auto;height:64px;display:flex;justify-content:space-between;align-items:center;padding:0 5vw;background:var(--nen);z-index:9}
+header{position:fixed;inset:0 0 auto;height:64px;display:flex;justify-content:space-between;align-items:center;padding:0 5vw;background:color-mix(in srgb,var(--nen) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--vien);z-index:9}
 nav{display:flex;gap:22px;align-items:center;height:100%}
 nav button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .dd{height:100%;display:flex;align-items:center}
@@ -21,34 +21,95 @@ nav button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .dd:hover .panel,.dd:focus-within .panel,.dd.open .panel{opacity:1;visibility:visible;transform:none}
 .cuon{display:flex;gap:16px;overflow-x:auto;padding:20px 5vw;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--nhan) transparent}
 .cuon .tile{flex:0 0 190px;scroll-snap-align:start}
-.tile{border:2px solid #9fcdf5;aspect-ratio:1;border-radius:28px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;background:var(--mau);color:#1b1d3a;line-height:1.35;transition:translate .3s,box-shadow .3s;overflow:hidden}
-.tile:hover{translate:0 -6px;box-shadow:0 14px 28px #0003}
+.tile{border:2px solid var(--vien);aspect-ratio:1;border-radius:28px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;background:var(--mau);color:#0f2744;line-height:1.35;transition:translate .3s,box-shadow .3s;overflow:hidden}
+.tile:hover{translate:0 -6px;box-shadow:0 14px 28px rgba(22,119,230,.24)}
 .tile b{font-size:2.4rem;font-weight:800;line-height:1}
 section,article{max-width:1000px;margin:auto;padding:90px 6vw}
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.hero{min-height:auto;display:flex;flex-direction:column;justify-content:center;padding-top:48px;padding-bottom:48px}
 h1{font-size:clamp(2.6rem,9vw,6rem);line-height:1.1;font-weight:800;letter-spacing:-.03em}
 h2{font-size:clamp(1.7rem,4vw,2.6rem);margin-bottom:24px;line-height:1.25}
 h3{margin:36px 0 8px;color:var(--nhan)}
 p{max-width:65ch;color:var(--nhat);white-space:pre-line}
-.nut{display:inline-block;margin-top:28px;padding:12px 26px;border-radius:99px;background:var(--nhan);color:var(--nen);font-weight:500}
+.nut{display:inline-block;margin-top:28px;padding:12px 30px;border-radius:99px;background:linear-gradient(135deg,var(--nhan),var(--phu));color:#fff;font-weight:600;border:2px solid var(--vang);box-shadow:0 10px 24px rgba(22,119,230,.28);transition:transform .25s,box-shadow .25s}
+.nut:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(255,79,163,.35)}
 .luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
 .anh{display:block;max-width:100%;border-radius:20px;margin-top:16px}
-.ml a{display:flex;gap:18px;padding:14px 0;border-bottom:1px solid #8884}
-.ml a:hover{color:var(--nhan)}
+.ml a{display:flex;gap:18px;padding:14px 0;border-bottom:1px solid var(--vien)}
+.ml a:hover{color:var(--phu)}
 .so{font-size:2.6rem;font-weight:800;color:var(--nhan);display:block}
 .vach{height:8px;background:#8883;border-radius:9px;margin-bottom:16px}
-.vach i{display:block;height:100%;background:var(--nhan);border-radius:9px}
+.vach i{display:block;height:100%;background:linear-gradient(90deg,var(--la),var(--nhan),var(--phu));border-radius:9px}
 @media print{header,.nut{display:none!important}.rv{opacity:1!important;filter:none!important;transform:none!important}}
-.bia{width:100%;display:block;margin-top:64px}
+.bia{width:100%;display:block;margin-top:64px;border-bottom:3px solid var(--vien)}
 .bai p,.bai ul,.bai ol,.bai .bang{margin-bottom:14px}
 .bai p{white-space:normal}.bai li{margin-left:22px;color:var(--nhat)}
 .bang{overflow-x:auto}table{border-collapse:collapse;min-width:520px;width:100%;background:var(--the);font-size:.9rem}
-td,th{border:1px solid #9fcdf5;padding:8px;vertical-align:top;text-align:left}
+td,th{border:1px solid var(--vien);padding:8px;vertical-align:top;text-align:left}
 figure{margin:0 0 22px}figcaption{color:var(--nhat);font-size:.85rem}audio{width:100%}
-.khung{background:var(--the);border:1px solid #9fcdf5;border-radius:20px;padding:22px}.khung h3{margin-top:0}.khung li{margin-left:20px}.chip{display:inline-block;border:1px solid #9fcdf5;border-radius:99px;padding:4px 16px;margin:4px}
+.khung{background:var(--the);border:1.5px solid var(--vien);border-radius:20px;padding:22px;box-shadow:0 12px 28px rgba(15,51,92,.08)}.khung h3{margin-top:0}.khung li{margin-left:20px}.chip{display:inline-block;border:1.5px solid var(--vien);background:color-mix(in srgb,var(--vang) 24%,var(--the));border-radius:99px;padding:4px 16px;margin:4px}
 footer{text-align:center;padding:40px;color:var(--nhat)}
 html{font-size:18px}
 body{font-size:1rem}
+
+/* ===== THẺ THÔNG TIN CÁ NHÂN ===== */
+.tt-card{
+  background:var(--the);
+  border:2px solid var(--vien);
+  border-radius:28px;
+  padding:32px;
+  box-shadow:0 18px 42px rgba(22,119,230,.14);
+  display:grid;
+  grid-template-columns:230px 1fr;
+  gap:32px;
+  align-items:stretch;
+}
+:root.toi .tt-card{
+  box-shadow:0 18px 42px rgba(0,0,0,.42);
+}
+.tt-anh{
+  width:100%;
+  height:100%;
+  min-height:240px;
+  object-fit:cover;
+  object-position:center 20%;
+  border-radius:20px;
+  border:2.5px solid var(--vang);
+  box-shadow:0 10px 22px rgba(255,79,163,.16);
+  display:block;
+}
+.tt-body{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:22px;
+}
+.tt-body h2{
+  margin:0 0 12px;
+  line-height:1.2;
+}
+.tt-body p{
+  margin:0;
+  line-height:1.85;
+}
+.tt-nut{
+  display:flex;
+  justify-content:center;
+}
+.tt-nut .nut{
+  margin-top:0;
+}
+@media (max-width:720px){
+  .tt-card{
+    grid-template-columns:1fr;
+    padding:22px;
+    gap:20px;
+  }
+  .tt-anh{
+    max-width:260px;
+    height:300px;
+    margin:0 auto;
+  }
+}
 </style>
 </head>
 <body>
@@ -91,12 +152,12 @@ Mã lớp: VNU1001 QHY4`,
   kyNang: [["Tư duy phản biện",88],["Biên tập và kiểm chứng thông tin",90],["Liêm chính học thuật",95],["Trình bày và tổ chức nội dung",87]],
   congCu: `Gemini, Claude, ChatGPT, Canva AI, Davinci AI, Trello, Google Docs, Google Drive, Google Scholar, Google Sheets, ScienceDirect`,
   baiTap: [
-    {ten:`Thao tác cơ bản với tệp tin và thư mục`, mau:"#bfe0ff", anh:""},
-    {ten:`Tìm kiếm và đánh giá thông tin học tập`, mau:"#ffffff", anh:""},
-    {ten:`Viết prompt hiệu quả cho các tác vụ học tập`, mau:"#d6ecff", anh:""},
-    {ten:`Công cụ hợp tác trực tuyến cho dự án nhóm`, mau:"#aed6fb", anh:""},
-    {ten:`Sáng tạo nội dung số đa phương tiện`, mau:"#f2f9ff", anh:""},
-    {ten:`Sử dụng AI có trách nhiệm trong học tập`, mau:"#c9e8fb", anh:""}
+    {ten:`Thao tác cơ bản với tệp tin và thư mục`, mau:"#ffe270", anh:""},
+    {ten:`Tìm kiếm và đánh giá thông tin học tập`, mau:"#bfe6ff", anh:""},
+    {ten:`Viết prompt hiệu quả cho các tác vụ học tập`, mau:"#ffc6e4", anh:""},
+    {ten:`Công cụ hợp tác trực tuyến cho dự án nhóm`, mau:"#bce8b4", anh:""},
+    {ten:`Sáng tạo nội dung số đa phương tiện`, mau:"#ddd0ff", anh:""},
+    {ten:`Sử dụng AI có trách nhiệm trong học tập`, mau:"#e8f4ff", anh:""}
   ]
 };
 /* Nội dung trong từng trang bài. Muốn mỗi bài khác nhau:
@@ -121,14 +182,21 @@ function radar(){
   const d=[["Quản lý dữ liệu",85],["Tìm kiếm thông tin",88],["Prompt",90],["Cộng tác trực tuyến",92],["Ứng dụng AI",86],["Liêm chính",95]];
   const P=(i,r)=>[210+r*Math.sin(i*Math.PI/3),140-r*Math.cos(i*Math.PI/3)];
   const luc=f=>d.map((x,i)=>P(i,f(x))).join(" ");
-  return `<svg viewBox="0 0 420 280" style="width:100%;max-width:520px;display:block;margin:auto" fill="currentColor" font-size="12">${[25,50,75,100].map(r=>`<polygon points="${luc(()=>r)}" fill="none" stroke="#8886"/>`).join("")}<polygon points="${luc(x=>x[1])}" fill="#1673cc44" stroke="#1673cc" stroke-width="2"/>${d.map((x,i)=>{const [a,b]=P(i,118);return `<text x="${a}" y="${b+4}" text-anchor="${i%3==0?"middle":i<3?"start":"end"}">${x[0]}</text>`}).join("")}</svg>`;
+  return `<svg viewBox="0 0 420 280" style="width:100%;max-width:520px;display:block;margin:auto" fill="currentColor" font-size="12">${[25,50,75,100].map(r=>`<polygon points="${luc(()=>r)}" fill="none" stroke="#8886"/>`).join("")}<polygon points="${luc(x=>x[1])}" fill="#ff4fa33d" stroke="#1677e6" stroke-width="2.5"/>${d.map((x,i)=>{const [a,b]=P(i,118);return `<text x="${a}" y="${b+4}" text-anchor="${i%3==0?"middle":i<3?"start":"end"}">${x[0]}</text>`}).join("")}</svg>`;
 }
 const trangChu = () => `
 <img class="bia" src="anh/bia.jpg" alt="Portfolio">
-<section class="hero" style="min-height:auto">
-  <h2 class="rv">${D.ten}</h2>
-  <p class="rv">${D.thongTin}</p>
-  <div class="rv"><a class="nut" href="#muc-luc">Lật mở Portfolio</a></div>
+<section class="hero">
+  <div class="tt-card rv">
+    <img class="tt-anh" src="anh/canhan.jpg" alt="Ảnh cá nhân">
+    <div class="tt-body">
+      <div>
+        <h2 class="rv">${D.ten}</h2>
+        <p class="rv">${D.thongTin}</p>
+      </div>
+      <div class="tt-nut rv"><a class="nut" href="#muc-luc">Lật mở Portfolio</a></div>
+    </div>
+  </div>
 </section>
 <section id="muc-luc" class="ml">
   <h2 class="rv">Mục lục</h2>
